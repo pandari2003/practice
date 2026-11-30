@@ -180,8 +180,7 @@ void controlJoystick(int pin, int &angle) {
     angle = constrain(angle, 0, 180);
 
     delay(servoMoveDelay);
-  }
-  else if (value < center - deadZone) {
+  } else if (value < center - deadZone) {
     angle--;
     angle = constrain(angle, 0, 180);
 
@@ -289,18 +288,18 @@ void loop() {
 
     // MOVE JOYSTICK SERVOS
 
-// MOVE JOYSTICK SERVOS
-int ayAngle = map(ABxAngle, 0, 180, 0, 140);
-ayAngle = constrain(ayAngle, 0, 140);
+    // MOVE JOYSTICK SERVOS
+    int ayAngle = map(ABxAngle, 0, 180, 0, 140);
+    ayAngle = constrain(ayAngle, 0, 140);
 
-servoAY1 = ayAngle;
-servoAY11 = 140 - ayAngle;
+    servoAY1 = ayAngle;
+    servoAY11 = 140 - ayAngle;
 
-// AB Y remains 0-180 degrees
-servoBX1 = AByAngle;
+    // AB Y remains 0-180 degrees
+    servoBX1 = AByAngle;
 
-servoCY2 = CDxAngle;
-servoDX2 = CDyAngle;
+    servoCY2 = CDxAngle;
+    servoDX2 = CDyAngle;
 
     writeServo(servoAY1Channel, servoAY1);
     writeServo(servoAY11Channel, servoAY11);
@@ -320,16 +319,15 @@ servoDX2 = CDyAngle;
       0,
       180);
 
-if (servoP1 < pot1Angle) {
-  servoP1++;
-  writeServo(servoP1Channel, servoP1);
-  delay(servoMoveDelay);
-}
-else if (servoP1 > pot1Angle) {
-  servoP1--;
-  writeServo(servoP1Channel, servoP1);
-  delay(servoMoveDelay);
-}
+    if (servoP1 < pot1Angle) {
+      servoP1++;
+      writeServo(servoP1Channel, servoP1);
+      delay(servoMoveDelay);
+    } else if (servoP1 > pot1Angle) {
+      servoP1--;
+      writeServo(servoP1Channel, servoP1);
+      delay(servoMoveDelay);
+    }
 
     // POTENTIOMETER 2
 
@@ -342,16 +340,15 @@ else if (servoP1 > pot1Angle) {
       0,
       180);
 
-if (servoP2 < pot2Angle) {
-  servoP2++;
-  writeServo(servoP2Channel, servoP2);
-  delay(servoMoveDelay);
-}
-else if (servoP2 > pot2Angle) {
-  servoP2--;
-  writeServo(servoP2Channel, servoP2);
-  delay(servoMoveDelay);
-}
+    if (servoP2 < pot2Angle) {
+      servoP2++;
+      writeServo(servoP2Channel, servoP2);
+      delay(servoMoveDelay);
+    } else if (servoP2 > pot2Angle) {
+      servoP2--;
+      writeServo(servoP2Channel, servoP2);
+      delay(servoMoveDelay);
+    }
 
     // SERIAL MONITOR
 
@@ -385,6 +382,69 @@ else if (servoP2 > pot2Angle) {
 
     Serial.print("DRIVING MODE | ");
 
+// =====================================================
+// DRIVING MODE
+// RETURN ALL SERVOS SLOWLY TO 90 DEGREES
+// =====================================================
+
+if (servoAY1 < 90) {
+  servoAY1++;
+}
+else if (servoAY1 > 90) {
+  servoAY1--;
+}
+writeServo(servoAY1Channel, servoAY1);
+
+if (servoAY11 < 90) {
+  servoAY11++;
+}
+else if (servoAY11 > 90) {
+  servoAY11--;
+}
+writeServo(servoAY11Channel, servoAY11);
+
+if (servoBX1 < 90) {
+  servoBX1++;
+}
+else if (servoBX1 > 90) {
+  servoBX1--;
+}
+writeServo(servoBX1Channel, servoBX1);
+
+if (servoP1 < 90) {
+  servoP1++;
+}
+else if (servoP1 > 90) {
+  servoP1--;
+}
+writeServo(servoP1Channel, servoP1);
+
+if (servoCY2 < 90) {
+  servoCY2++;
+}
+else if (servoCY2 > 90) {
+  servoCY2--;
+}
+writeServo(servoCY2Channel, servoCY2);
+
+if (servoDX2 < 90) {
+  servoDX2++;
+}
+else if (servoDX2 > 90) {
+  servoDX2--;
+}
+writeServo(servoDX2Channel, servoDX2);
+
+if (servoP2 < 90) {
+  servoP2++;
+}
+else if (servoP2 > 90) {
+  servoP2--;
+}
+writeServo(servoP2Channel, servoP2);
+
+// Same delay used for servo movement
+delay(servoMoveDelay);
 
     // READ JOYSTICKS
 
